@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T18:57:48.293470+00:00",
+  "generated_at_utc": "2026-12-03T19:00:53.993170+00:00",
   "season": 2026,
   "week": 13,
   "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-06",
@@ -19,8 +19,8 @@
       "sha256": "9547ef7604cff72fd0465e07d7d1311fc2c800d4c121ae8c90fe86d95d60e488"
     },
     "current_moneylines.csv": {
-      "rows": 0,
-      "sha256": "13ab526d70d058c8a06e2573781e39e2dd5b047cfc5bae1dba3c9ed1fbb13fed"
+      "rows": 14,
+      "sha256": "6a85169a72176fb0a209251432bacdaba5844c78119b63e527e52eee678e13ab"
     },
     "team_tempo_efficiency.csv": {
       "rows": 32,
