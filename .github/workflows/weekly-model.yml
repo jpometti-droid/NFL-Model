@@ -31,12 +31,12 @@ jobs:
       NFL_MODEL_HOME_FIELD_ADVANTAGE: ${{ github.event.inputs.home_field_advantage || '1.5' }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
