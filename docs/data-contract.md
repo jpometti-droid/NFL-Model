@@ -6,12 +6,10 @@ The notebook export cell writes files into `dashboard_exports/` for a manual loc
 
 | File | Source dataframe | Main fields / dashboard use |
 |---|---|---|
-| `power_rankings.csv` | `RANKINGS_DF` | 32 teams; rank, power score, net pass/rush yards, possession, pace, drive efficiency and archetype |
+| `power_rankings.csv` | `RANKINGS_DF` | 32 teams; rank, power score, net pass/rush yards and core offensive/defensive scoring statistics |
 | `weekly_picks.csv` | `PICKS_DF` | season, week, home/away team, predicted winner, margin, confidence score and pool points |
 | `current_moneylines.csv` | `DK_ODDS_DF` | current DraftKings home/away moneylines and source timestamps; may contain zero rows |
-| `team_tempo_efficiency.csv` | `TEMPO_EFFICIENCY_DF` | possession %, seconds/play, plays/drive, estimated points/drive and tempo-efficiency archetype |
-| `matchup_tempo_efficiency.csv` | `MATCHUP_TEMPO_DF` | style clash, estimated drives, descriptive drive-points proxies and efficiency difference |
-| `run_manifest.json` | notebook run metadata | generation timestamp, season/week, home-field adjustment, source labels, confidence/tempo notes and file row counts/hashes |
+| `run_manifest.json` | notebook run metadata | generation timestamp, season/week, home-field adjustment, source labels, confidence notes and file row counts/hashes |
 
 The dashboard fetches these six files from `data/current/` when the page opens. It displays the season/week, export timestamp, and home-field adjustment from the run manifest. The file-upload control is retained as a manual fallback.
 
@@ -21,8 +19,8 @@ The workflow accepts `home_field_advantage` as a manual-run input, from 0.0 to 5
 
 ## Validation and missing values
 
-The workflow requires 32 unique teams in both rankings and tempo profiles, 1–16 weekly picks matching the ESPN preflight slate, and one tempo matchup row per pick. Required columns must be present. The prior published data is left in place if notebook execution or validation fails. During the offseason, the workflow skips the run if ESPN does not confirm an upcoming regular-season slate.
+The workflow requires 32 unique teams in power rankings and 1–16 weekly picks matching the ESPN preflight slate. Required columns must be present. The prior published data is left in place if notebook execution or validation fails. During the offseason, the workflow skips the run if ESPN does not confirm an upcoming regular-season slate.
 
-Tempo metrics are optional current-season TeamRankings inputs; unavailable fields remain blank/N/A. `points_per_drive_est` is a proxy when the source's direct points-per-drive column is unavailable. Matchup drive-points are diagnostics, not calibrated totals or winner probabilities. Missing matchup moneylines are valid and remain N/A.
+The dashboard publishes the core power rankings, weekly picks, and current moneylines. Offensive/defensive points per game and confidence-pool points remain part of the core model. Missing matchup moneylines are valid and remain N/A.
 
 Before pool entry, confirm the season/week, 32 ranked teams, correct schedule, unique confidence-point assignments, odds source/timestamp, and manually review every pick.
