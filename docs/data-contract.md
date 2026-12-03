@@ -1,18 +1,28 @@
 # Dashboard CSV contract
 
-Run notebook through the Dashboard Export cell and import files in `dashboard_exports/`.
+## Files and locations
 
-| File | Source dataframe | Fields displayed |
+The notebook export cell writes files into `dashboard_exports/` for a manual local run. The scheduled GitHub Actions workflow sets `NFL_MODEL_EXPORT_DIR` to a temporary staging location, validates the exports, and publishes the same files to `data/current/`. It also copies each successful run into `data/archive/{season}/week-{week}/`.
+
+| File | Source dataframe | Main fields / dashboard use |
 |---|---|---|
-| power_rankings.csv | RANKINGS_DF | rank, team, power, pass_net, rush_net |
-| weekly_picks.csv | PICKS_DF | season, week, away_team, home_team, pick, margin, confidence, points |
-| current_moneylines.csv | DK_ODDS_DF | matchup, away/home moneyline |
+| `power_rankings.csv` | `RANKINGS_DF` | 32 teams; rank, power score, net pass/rush yards, possession, pace, drive efficiency and archetype |
+| `weekly_picks.csv` | `PICKS_DF` | season, week, home/away team, predicted winner, margin, confidence score and pool points |
+| `current_moneylines.csv` | `DK_ODDS_DF` | current DraftKings home/away moneylines and source timestamps; may contain zero rows |
+| `team_tempo_efficiency.csv` | `TEMPO_EFFICIENCY_DF` | possession %, seconds/play, plays/drive, estimated points/drive and tempo-efficiency archetype |
+| `matchup_tempo_efficiency.csv` | `MATCHUP_TEMPO_DF` | style clash, estimated drives, descriptive drive-points proxies and efficiency difference |
+| `run_manifest.json` | notebook run metadata | generation timestamp, season/week, home-field adjustment, source labels, confidence/tempo notes and file row counts/hashes |
 
-The UI accepts common aliases. It preserves the CSV values and displays N/A for absent matchup moneylines.
+The dashboard fetches these six files from `data/current/` when the page opens. It displays the season/week, export timestamp, and home-field adjustment from the run manifest. The file-upload control is retained as a manual fallback.
 
-| team_tempo_efficiency.csv | TEMPO_EFFICIENCY_DF | possession %, seconds/play, plays/drive, estimated points/drive, tempo-efficiency archetype |
-| matchup_tempo_efficiency.csv | MATCHUP_TEMPO_DF | style clash, expected drives, descriptive drive-points proxy, efficiency differential |
+## Home-field adjustment
 
-Tempo measures are optional current-season TeamRankings inputs; unavailable fields remain blank. `points_per_drive_est` is a proxy when the source's direct points-per-drive column is unavailable. Matchup drive-points are diagnostics, not calibrated totals or winner probabilities.
+The workflow accepts `home_field_advantage` as a manual-run input, from 0.0 to 5.0 points. It is passed to the notebook as `NFL_MODEL_HOME_FIELD_ADVANTAGE` and recorded in the manifest. The website's slider saves the chosen value in browser storage. Its **Run now** button copies the value and opens the GitHub Actions manual-run page; an authenticated user must paste the value into the workflow input and start the run. The latest published model changes only after a successful run.
 
-Before pool entry: confirm 32 ranked teams, correct week's schedule, unique points according to pool rules, proper odds side/timestamp, and manually review every pick.
+## Validation and missing values
+
+The workflow requires 32 unique teams in both rankings and tempo profiles, 1–16 weekly picks matching the ESPN preflight slate, and one tempo matchup row per pick. Required columns must be present. The prior published data is left in place if notebook execution or validation fails. During the offseason, the workflow skips the run if ESPN does not confirm an upcoming regular-season slate.
+
+Tempo metrics are optional current-season TeamRankings inputs; unavailable fields remain blank/N/A. `points_per_drive_est` is a proxy when the source's direct points-per-drive column is unavailable. Matchup drive-points are diagnostics, not calibrated totals or winner probabilities. Missing matchup moneylines are valid and remain N/A.
+
+Before pool entry, confirm the season/week, 32 ranked teams, correct schedule, unique confidence-point assignments, odds source/timestamp, and manually review every pick.
