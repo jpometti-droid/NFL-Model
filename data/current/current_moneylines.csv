@@ -1,15 +1,1 @@
 event_id,home_team,away_team,home_moneyline,away_moneyline,source,bookmaker,market,capture_type,commence_time_utc,snapshot_timestamp_utc,odds_last_update_utc,observed_at_utc
-401873096,Los Angeles Rams,Kansas City Chiefs,-103.0,-115.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-04T01:15Z,,,2026-12-03T19:44:02.369146+00:00
-401873098,Atlanta Falcons,Detroit Lions,202.0,-245.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873100,Chicago Bears,Jacksonville Jaguars,-160.0,135.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873097,Cleveland Browns,Cincinnati Bengals,284.0,-354.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873102,Tennessee Titans,Washington Commanders,168.0,-201.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873099,New Orleans Saints,Green Bay Packers,228.0,-279.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873095,New York Giants,San Francisco 49ers,256.0,-316.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873101,Tampa Bay Buccaneers,Los Angeles Chargers,-297.0,242.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T18:00Z,,,2026-12-03T19:44:02.369146+00:00
-401873103,Denver Broncos,Miami Dolphins,-1380.0,810.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T21:05Z,,,2026-12-03T19:44:02.369146+00:00
-401873104,Arizona Cardinals,Philadelphia Eagles,182.0,-218.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T21:05Z,,,2026-12-03T19:44:02.369146+00:00
-401873106,Minnesota Vikings,Carolina Panthers,-318.0,258.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T21:25Z,,,2026-12-03T19:44:02.369146+00:00
-401873105,New England Patriots,Buffalo Bills,371.0,-481.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-06T21:25Z,,,2026-12-03T19:44:02.369146+00:00
-401873107,Pittsburgh Steelers,Houston Texans,113.0,-133.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-07T01:20Z,,,2026-12-03T19:44:02.369146+00:00
-401873108,Seattle Seahawks,Dallas Cowboys,-289.0,236.0,ESPN public odds / DraftKings,DraftKings,h2h,current_pregame,2026-12-08T01:15Z,,,2026-12-03T19:44:02.369146+00:00

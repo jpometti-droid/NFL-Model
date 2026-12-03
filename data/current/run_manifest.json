@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-03T19:44:02.694950+00:00",
+  "generated_at_utc": "2026-12-03T19:44:49.451611+00:00",
   "season": 2026,
   "week": 13,
   "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-06",
   "schedule_source": "ESPN live schedule",
   "statistics_source": "TeamRankings.com \u2014 2025 \u00d7 0% + 2026 \u00d7 100%",
-  "home_field_advantage": 1.5,
+  "home_field_advantage": 1.0,
   "home_field_advantage_note": "Points added to the home team's power score before matchup winner and confidence are calculated.",
   "confidence_score_note": "Relative pool-ranking score; not a calibrated win probability.",
   "files": {
@@ -15,11 +15,11 @@
     },
     "weekly_picks.csv": {
       "rows": 14,
-      "sha256": "9547ef7604cff72fd0465e07d7d1311fc2c800d4c121ae8c90fe86d95d60e488"
+      "sha256": "aecdf3a612cf4fffdb31758acb025026b32e3212f3bce37b07418b2be6f14f90"
     },
     "current_moneylines.csv": {
-      "rows": 14,
-      "sha256": "02ecc06e6b1343648d7460774576757ad962cae8aeb3d79bb3d1745564247077"
+      "rows": 0,
+      "sha256": "13ab526d70d058c8a06e2573781e39e2dd5b047cfc5bae1dba3c9ed1fbb13fed"
     }
   },
   "preflight_slate_date": "2026-12-06",
