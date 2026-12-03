@@ -47,5 +47,5 @@ The site is static and requires no backend, package manager, secrets, or odds AP
 - Team statistics remain sourced from TeamRankings as in the notebook.
 - Schedules come from the notebook's documented live-source/fallback flow.
 - ESPN's public odds feed is used for current DraftKings-listed prices; prices can be unavailable.
-- Missing optional tempo metrics and odds remain N/A; they are not fabricated.
+- Missing matchup odds remain N/A; they are not fabricated.
 - Verify pool rules and manually confirm every entry before submitting.
