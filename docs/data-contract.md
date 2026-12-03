@@ -15,6 +15,8 @@ The dashboard fetches these six files from `data/current/` when the page opens. 
 
 In the Power Rankings table, Power Score is shown to two decimal places. Points per game, passing/rushing yards per game, yards allowed, and net pass/rush yards are rounded to one decimal place; pass/rush play percentages are shown to one decimal place with a percent sign.
 
+In the Weekly Picks table, **Points Share** is each matchup's assigned confidence points divided by the total assigned points for that slate; these percentages sum to 100% when all point assignments are present and are not estimated win probabilities. **DK Implied Prob. (No-Vig)** converts both DraftKings American moneylines to implied probabilities, then divides the selected team's raw implied probability by the sum for both teams to remove the bookmaker margin. The selected team's original American moneyline remains displayed. Missing odds or an unmatched selected side display as N/A.
+
 ## Home-field adjustment
 
 The workflow accepts `home_field_advantage` as a manual-run input, from 0.0 to 5.0 points. It is passed to the notebook as `NFL_MODEL_HOME_FIELD_ADVANTAGE` and recorded in the manifest. The website's slider saves the chosen value in browser storage. Its **Run now** button copies the value and opens the GitHub Actions manual-run page; an authenticated user must paste the value into the workflow input and start the run. The latest published model changes only after a successful run.
