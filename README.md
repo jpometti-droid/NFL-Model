@@ -16,7 +16,7 @@ No API key is required by the current notebook odds integration. The notebook ob
 | Path | Purpose |
 |---|---|
 | `notebooks/` | Current Jupyter model, including a small export cell for the website |
-| `web/` | Static, dependency-free dashboard (HTML, CSS, JavaScript) |
+| `index.html` | Static, dependency-free dashboard (HTML, CSS, JavaScript) |
 | `docs/` | Data contract, model flow, agent workstream definitions, validation |
 | `agents/` | Five scoped specialist task cards and shared coordination rules |
 | `.github/workflows/` | GitHub Pages deployment |
