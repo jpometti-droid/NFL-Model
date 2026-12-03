@@ -7,6 +7,8 @@ on:
       - ".github/workflows/weekly-model.yml"
       - "notebooks/**"
       - "scripts/run_weekly_model.py"
+      - "index.html"
+      - "docs/data-contract.md"
   schedule:
     # Wednesday afternoon UTC, ahead of the weekend slate.
     - cron: "0 14 * * 3"
