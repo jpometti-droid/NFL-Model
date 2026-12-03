@@ -1,6 +1,6 @@
 # NFL Confidence Pool Model
 
-A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings matchup moneylines. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs. The notebook now adds optional tempo/drive-efficiency profiles and matchup interaction diagnostics.
+A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings matchup moneylines. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs. The notebook also includes optional tempo/drive-efficiency profiles and matchup interaction diagnostics.
 
 ## Start here
 
@@ -19,13 +19,14 @@ No API key is required by the current notebook odds integration. The notebook ob
 | `index.html` | Static, dependency-free dashboard (HTML, CSS, JavaScript) |
 | `docs/` | Data contract, model flow, agent workstream definitions, validation |
 | `agents/` | Five scoped specialist task cards and shared coordination rules |
-| `.github/workflows/` | GitHub Pages deployment |
+| `.github/workflows/` | GitHub Pages deployment and model automation |
+| `data/` | Published weekly model outputs consumed by the website |
 
 ## Model flow
 
-`date.today()` → ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings → ESPN/CBS/NFL.com/PFR schedule fallback → matchup margin and confidence ranking → optional current DraftKings matchup moneyline enrichment → CSV export → browser dashboard.
+`date.today()` → ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings → optional tempo/drive-efficiency profile → schedule and matchup predictions → current DraftKings matchup moneylines → CSV export → website.
 
-The market odds are display-only. Model confidence is a relative pool-ranking score, **not** a calibrated win probability.
+The market odds are display-only. Model confidence is a relative pool-ranking score, **not** a calibrated win probability. Tempo/efficiency matchup features are diagnostics until validated against historical game outcomes.
 
 ## Development
 
@@ -38,8 +39,3 @@ This is a static GitHub Pages site. No build step, package manager, backend, sec
 - ESPN's public odds feed is used for current DraftKings-listed prices; prices can be unavailable.
 - Do not treat sample/demo display values as real predictions.
 - Verify pool rules and manually confirm your entries before submitting.
-
-
-## Optional AWS hosting
-
-An AWS static-site deployment path is provided in [infra/aws](infra/aws/README.md). It uses a private S3 bucket behind CloudFront and GitHub Actions OIDC instead of long-lived AWS access keys. GitHub Pages remains available as an alternative. AWS resources are not created until the setup steps are run in the lab account.
