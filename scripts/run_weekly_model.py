@@ -198,6 +198,55 @@ def publish(export_dir: Path, manifest: dict) -> None:
             shutil.rmtree(current_stage)
 
 
+
+
+def normalize_notebook_for_ci(source_path: Path, destination_path: Path) -> Path:
+    """Repair obvious Markdown/code cell metadata mistakes and preflight Python cells."""
+    import ast
+
+    with source_path.open("r", encoding="utf-8") as handle:
+        notebook = json.load(handle)
+
+    seen_ids: set[str] = set()
+    for index, cell in enumerate(notebook.get("cells", [])):
+        cell_id = cell.get("id")
+        if not cell_id or cell_id in seen_ids:
+            cell["id"] = f"ci-cell-{index:03d}"
+        seen_ids.add(cell["id"])
+
+        if cell.get("cell_type") != "code":
+            continue
+        source = "".join(cell.get("source", []))
+        lines = source.splitlines()
+        first = next((line.strip() for line in lines if line.strip()), "")
+        # A prior notebook edit accidentally stored a section heading + explanatory
+        # paragraph as Python. Convert only this unmistakable Markdown shape.
+        prose_after_heading = False
+        if first.startswith("## "):
+            for line in lines[1:]:
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                prose_after_heading = not any(
+                    token in line for token in ("=", "(", ":", "import ", "def ", "class ")
+                ) and not line.strip().startswith(("- ", "* ", "|"))
+                break
+        if prose_after_heading:
+            cell["cell_type"] = "markdown"
+            cell.pop("execution_count", None)
+            cell.pop("outputs", None)
+            continue
+        try:
+            ast.parse(source or "pass", filename=f"notebook cell {index}")
+        except SyntaxError as exc:
+            raise RuntimeError(
+                f"Notebook code cell {index} is not valid Python (line {exc.lineno}: {exc.msg}). "
+                "Fix its cell type or code before publishing."
+            ) from exc
+
+    destination_path.write_text(json.dumps(notebook, indent=1) + "\\n", encoding="utf-8")
+    return destination_path
+
+
 def main() -> int:
     if not NOTEBOOK.is_file():
         raise RuntimeError(f"Canonical notebook not found: {NOTEBOOK}")
@@ -225,9 +274,10 @@ def main() -> int:
         env["PYTHONUNBUFFERED"] = "1"
         env["MPLBACKEND"] = "Agg"
 
+        executable_notebook = normalize_notebook_for_ci(NOTEBOOK, temp_root / "ci_normalized_notebook.ipynb")
         command = [
             sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook",
-            "--execute", str(NOTEBOOK), "--output", "executed.ipynb",
+            "--execute", str(executable_notebook), "--output", "executed.ipynb",
             "--output-dir", str(executed_dir),
             "--ExecutePreprocessor.timeout=1200",
             "--ExecutePreprocessor.kernel_name=python3",
