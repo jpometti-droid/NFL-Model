@@ -6,12 +6,14 @@ The notebook export cell writes files into `dashboard_exports/` for a manual loc
 
 | File | Source dataframe | Main fields / dashboard use |
 |---|---|---|
-| `power_rankings.csv` | `RANKINGS_DF` | 32 teams; rank, power score, net pass/rush yards and core offensive/defensive scoring statistics |
+| `power_rankings.csv` | `RANKINGS_DF` | 32 teams; rank, power score, offense/defense PPG, pass/rush yards per game and play percentages, yards allowed, and net pass/rush yards |
 | `weekly_picks.csv` | `PICKS_DF` | season, week, home/away team, predicted winner, margin, confidence score and pool points |
 | `current_moneylines.csv` | `DK_ODDS_DF` | current DraftKings home/away moneylines and source timestamps; may contain zero rows |
 | `run_manifest.json` | notebook run metadata | generation timestamp, season/week, home-field adjustment, source labels, confidence notes and file row counts/hashes |
 
 The dashboard fetches these six files from `data/current/` when the page opens. It displays the season/week, export timestamp, and home-field adjustment from the run manifest. The file-upload control is retained as a manual fallback.
+
+In the Power Rankings table, Power Score is shown to two decimal places. Points per game, passing/rushing yards per game, yards allowed, and net pass/rush yards are rounded to one decimal place; pass/rush play percentages are shown to one decimal place with a percent sign.
 
 ## Home-field adjustment
 
