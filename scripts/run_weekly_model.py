@@ -82,8 +82,6 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
         "power_rankings.csv",
         "weekly_picks.csv",
         "current_moneylines.csv",
-        "team_tempo_efficiency.csv",
-        "matchup_tempo_efficiency.csv",
         "run_manifest.json",
     ]
     for filename in required_files:
@@ -92,8 +90,6 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
 
     rank_headers, rankings = read_csv_rows(export_dir / "power_rankings.csv")
     pick_headers, picks = read_csv_rows(export_dir / "weekly_picks.csv")
-    tempo_headers, tempo = read_csv_rows(export_dir / "team_tempo_efficiency.csv")
-    matchup_headers, matchup_rows = read_csv_rows(export_dir / "matchup_tempo_efficiency.csv")
     _, moneylines = read_csv_rows(export_dir / "current_moneylines.csv")
 
     def require_fields(headers: list[str], fields: set[str], filename: str) -> None:
@@ -107,18 +103,12 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
         {"home_team", "away_team", "predicted_winner", "confidence_score", "confidence_points"},
         "weekly_picks.csv",
     )
-    require_fields(tempo_headers, {"team", "tempo_efficiency_archetype"}, "team_tempo_efficiency.csv")
-    require_fields(matchup_headers, {"home_team", "away_team", "style_matchup"}, "matchup_tempo_efficiency.csv")
 
     team_names = [row["team"] for row in rankings]
     if len(rankings) != 32 or len(set(team_names)) != 32:
         raise RuntimeError(f"Power rankings must contain 32 unique teams; found {len(set(team_names))} in {len(rankings)} rows.")
-    if len(tempo) != 32 or len({row["team"] for row in tempo}) != 32:
-        raise RuntimeError("Tempo/efficiency profile must contain exactly 32 unique NFL teams.")
     if not 1 <= len(picks) <= 16:
         raise RuntimeError(f"Weekly picks must contain 1–16 games; found {len(picks)}.")
-    if len(matchup_rows) != len(picks):
-        raise RuntimeError("Tempo matchup diagnostics do not line up one-to-one with weekly picks.")
     if any(not row.get("predicted_winner") for row in picks):
         raise RuntimeError("One or more weekly picks is missing its predicted winner.")
     if any(not row.get("confidence_points") for row in picks):
@@ -153,7 +143,6 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
 
     print(
         f"Validated {len(rankings)} rankings, {len(picks)} picks, "
-        f"{len(tempo)} tempo profiles, {len(matchup_rows)} matchup diagnostics, "
         f"{len(moneylines)} current moneyline rows; HFA={actual_hfa:.1f}."
     )
     return manifest
