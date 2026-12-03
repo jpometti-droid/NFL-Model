@@ -9,7 +9,7 @@ on:
       home_field_advantage:
         description: "Points added to the home team's power score (0.0–5.0)"
         required: true
-        default: "1.5"
+        default: 1.5
         type: number
 
 permissions:
@@ -39,12 +39,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
       - name: Install notebook dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install numpy pandas tabulate lxml nbconvert ipykernel
+
+      - name: Check runner syntax
+        run: python -c "import ast, pathlib; ast.parse(pathlib.Path('scripts/run_weekly_model.py').read_text(encoding='utf-8'))"
 
       - name: Run notebook and validate exports
         id: model
