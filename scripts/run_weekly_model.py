@@ -243,6 +243,36 @@ def normalize_notebook_for_ci(source_path: Path, destination_path: Path) -> Path
                 "Fix its cell type or code before publishing."
             ) from exc
 
+    # Catch missing or out-of-order notebook helpers before the expensive live-data run.
+    definitions: dict[str, int] = {}
+    first_calls: dict[str, int] = {}
+    for index, cell in enumerate(notebook.get("cells", [])):
+        if cell.get("cell_type") != "code":
+            continue
+        tree = ast.parse("".join(cell.get("source", [])) or "pass")
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                definitions.setdefault(node.name, index)
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+            ):
+                first_calls.setdefault(node.func.id, index)
+
+    required_helpers = {"build_weekly_picks_display"}
+    for helper_name in required_helpers:
+        if helper_name not in definitions:
+            raise RuntimeError(
+                f"Notebook preflight: required helper {helper_name!r} is not defined in any code cell."
+            )
+        call_index = first_calls.get(helper_name)
+        if call_index is not None and definitions[helper_name] >= call_index:
+            raise RuntimeError(
+                f"Notebook preflight: {helper_name!r} is called in cell {call_index} "
+                f"before its definition in cell {definitions[helper_name]}."
+            )
+
     serialized = json.dumps(notebook, indent=1)
     # Write a real newline (not the literal characters backslash + n), then
     # immediately parse it again so corrupt temporary notebooks fail preflight.
