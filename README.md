@@ -1,6 +1,6 @@
 # NFL Confidence Pool Model
 
-A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings matchup moneylines. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs.
+A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings matchup moneylines. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs. The notebook now adds optional tempo/drive-efficiency profiles and matchup interaction diagnostics.
 
 ## Start here
 
