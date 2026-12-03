@@ -31,9 +31,8 @@ concurrency:
 jobs:
   run-model:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      published: ${{ steps.model.outputs.published }}
     env:
       NFL_MODEL_HOME_FIELD_ADVANTAGE: ${{ github.event.inputs.home_field_advantage || '1.5' }}
     steps:
@@ -91,7 +90,19 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: run-model
+    if: needs.run-model.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    steps:
       - name: Deploy dashboard to GitHub Pages
-        if: steps.model.outputs.published == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
+
