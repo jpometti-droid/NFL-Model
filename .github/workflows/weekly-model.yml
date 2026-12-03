@@ -1,0 +1,88 @@
+name: Run and publish weekly NFL model
+
+on:
+  schedule:
+    # Wednesday afternoon UTC, ahead of the weekend slate.
+    - cron: "0 14 * * 3"
+  workflow_dispatch:
+    inputs:
+      home_field_advantage:
+        description: "Points added to the home team's power score (0.0–5.0)"
+        required: true
+        default: "1.5"
+        type: number
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-nfl-model
+  cancel-in-progress: false
+
+jobs:
+  run-model:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      NFL_MODEL_HOME_FIELD_ADVANTAGE: ${{ github.event.inputs.home_field_advantage || '1.5' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install notebook dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas tabulate lxml nbconvert ipykernel
+
+      - name: Run notebook and validate exports
+        id: model
+        run: python scripts/run_weekly_model.py
+
+      - name: Commit current and archived model outputs
+        if: steps.model.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/current data/archive
+          if git diff --cached --quiet; then
+            echo "Model outputs are unchanged; no data commit is needed."
+          else
+            git commit -m "Publish NFL model Week ${{ steps.model.outputs.week }} (${{ steps.model.outputs.season }})"
+            git push origin HEAD:main
+          fi
+
+      # GITHUB_TOKEN pushes do not start a second push-triggered workflow.
+      # Deploy Pages here so the just-generated model files are included.
+      - name: Prepare static site
+        if: steps.model.outputs.published == 'true'
+        run: |
+          mkdir -p site/data
+          cp index.html site/index.html
+          cp -R data/current site/data/current
+
+      - name: Configure GitHub Pages
+        if: steps.model.outputs.published == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard and latest published data
+        if: steps.model.outputs.published == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy dashboard to GitHub Pages
+        if: steps.model.outputs.published == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
