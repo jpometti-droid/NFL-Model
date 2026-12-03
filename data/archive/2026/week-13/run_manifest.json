@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T19:00:53.993170+00:00",
+  "generated_at_utc": "2026-12-03T19:20:05.089744+00:00",
   "season": 2026,
   "week": 13,
   "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-06",
@@ -8,11 +8,10 @@
   "home_field_advantage": 1.5,
   "home_field_advantage_note": "Points added to the home team's power score before matchup winner and confidence are calculated.",
   "confidence_score_note": "Relative pool-ranking score; not a calibrated win probability.",
-  "tempo_note": "Tempo and drive-efficiency matchup metrics are descriptive diagnostics, not calibrated game totals or winner probabilities.",
   "files": {
     "power_rankings.csv": {
       "rows": 32,
-      "sha256": "41480c69375558284e218f150617bf90273c5ff6dacd770e76077c283b23b82d"
+      "sha256": "c62354c77c9379e8e583c2e8ad089248d583ed3e5163ae7917a545cfbddc5fa6"
     },
     "weekly_picks.csv": {
       "rows": 14,
@@ -20,15 +19,7 @@
     },
     "current_moneylines.csv": {
       "rows": 14,
-      "sha256": "6a85169a72176fb0a209251432bacdaba5844c78119b63e527e52eee678e13ab"
-    },
-    "team_tempo_efficiency.csv": {
-      "rows": 32,
-      "sha256": "490f9f918cf3e0376c8d0b661da31c7adf14a78276d13f98b916508cb288d9e5"
-    },
-    "matchup_tempo_efficiency.csv": {
-      "rows": 14,
-      "sha256": "bc7b291273cb1f114b9552c1202d8526ab71efbc5b221804d78b0d8ac37ab3a3"
+      "sha256": "521cbe81891af35c13c8f2c12b53eee8961074c5661fd760e18ebccb34145e53"
     }
   },
   "preflight_slate_date": "2026-12-06",
