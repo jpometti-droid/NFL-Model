@@ -1,6 +1,6 @@
 # NFL Confidence Pool Model
 
-A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings odds. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs.
+A lightweight dashboard for the existing NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, and current DraftKings matchup moneylines. The website visualizes exports; it does not replace, silently recalculate, or fabricate model outputs.
 
 ## Start here
 
@@ -23,7 +23,7 @@ No API key is required by the current notebook odds integration. The notebook ob
 
 ## Model flow
 
-`date.today()` → ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings → ESPN/CBS/NFL.com/PFR schedule fallback → matchup margin and confidence ranking → optional current DraftKings odds enrichment → CSV export → browser dashboard.
+`date.today()` → ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings → ESPN/CBS/NFL.com/PFR schedule fallback → matchup margin and confidence ranking → optional current DraftKings matchup moneyline enrichment → CSV export → browser dashboard.
 
 The market odds are display-only. Model confidence is a relative pool-ranking score, **not** a calibrated win probability.
 
@@ -38,3 +38,8 @@ This is a static GitHub Pages site. No build step, package manager, backend, sec
 - ESPN's public odds feed is used for current DraftKings-listed prices; prices can be unavailable.
 - Do not treat sample/demo display values as real predictions.
 - Verify pool rules and manually confirm your entries before submitting.
+
+
+## Optional AWS hosting
+
+An AWS static-site deployment path is provided in [infra/aws](infra/aws/README.md). It uses a private S3 bucket behind CloudFront and GitHub Actions OIDC instead of long-lived AWS access keys. GitHub Pages remains available as an alternative. AWS resources are not created until the setup steps are run in the lab account.
