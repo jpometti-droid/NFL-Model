@@ -243,7 +243,12 @@ def normalize_notebook_for_ci(source_path: Path, destination_path: Path) -> Path
                 "Fix its cell type or code before publishing."
             ) from exc
 
-    destination_path.write_text(json.dumps(notebook, indent=1) + "\\n", encoding="utf-8")
+    serialized = json.dumps(notebook, indent=1)
+    # Write a real newline (not the literal characters backslash + n), then
+    # immediately parse it again so corrupt temporary notebooks fail preflight.
+    destination_path.write_text(serialized + "\n", encoding="utf-8")
+    with destination_path.open("r", encoding="utf-8") as handle:
+        json.load(handle)
     return destination_path
 
 
