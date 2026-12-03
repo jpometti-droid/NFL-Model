@@ -19,7 +19,7 @@ The workflow accepts `home_field_advantage` as a manual-run input, from 0.0 to 5
 
 ## Validation and missing values
 
-The workflow requires 32 unique teams in power rankings and 1–16 weekly picks matching the ESPN preflight slate. Required columns must be present. The prior published data is left in place if notebook execution or validation fails. During the offseason, the workflow skips the run if ESPN does not confirm an upcoming regular-season slate.
+The workflow requires 32 unique teams in power rankings and 1–16 weekly picks matching the ESPN preflight slate. Required columns must be present. Confidence-pool points start at 16 and descend by one in descending confidence-score order: a 16-game slate receives 16–1, while a 14-game slate receives 16–3. The dashboard displays the 16-point pick first. The workflow rejects missing, duplicated, misordered, or incorrectly ranged pool-point assignments. The prior published data is left in place if notebook execution or validation fails. During the offseason, the workflow skips the run if ESPN does not confirm an upcoming regular-season slate.
 
 The dashboard publishes the core power rankings, weekly picks, and current moneylines. Offensive/defensive points per game and confidence-pool points remain part of the core model. Missing matchup moneylines are valid and remain N/A.
 
