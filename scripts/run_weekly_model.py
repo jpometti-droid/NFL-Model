@@ -260,7 +260,7 @@ def normalize_notebook_for_ci(source_path: Path, destination_path: Path) -> Path
             ):
                 first_calls.setdefault(node.func.id, index)
 
-    required_helpers = {"build_weekly_picks_display"}
+    required_helpers = {"build_weekly_picks_display", "save_moneyline_snapshot"}
     for helper_name in required_helpers:
         if helper_name not in definitions:
             raise RuntimeError(
@@ -271,6 +271,21 @@ def normalize_notebook_for_ci(source_path: Path, destination_path: Path) -> Path
             raise RuntimeError(
                 f"Notebook preflight: {helper_name!r} is called in cell {call_index} "
                 f"before its definition in cell {definitions[helper_name]}."
+            )
+
+    required_globals = {"PICKS_FILE", "ODDS_FILE"}
+    assigned_globals: dict[str, int] = {}
+    for index, cell in enumerate(notebook.get("cells", [])):
+        if cell.get("cell_type") != "code":
+            continue
+        tree = ast.parse("".join(cell.get("source", [])) or "pass")
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                assigned_globals.setdefault(node.id, index)
+    for global_name in required_globals:
+        if global_name not in assigned_globals:
+            raise RuntimeError(
+                f"Notebook preflight: required path variable {global_name!r} is not assigned in any code cell."
             )
 
     serialized = json.dumps(notebook, indent=1)
