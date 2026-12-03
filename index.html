@@ -77,7 +77,10 @@ $('pick-table').innerHTML=picks.length?picks.map(r=>{
   let totalProb=homeProb!==null&&awayProb!==null?homeProb+awayProb:null;
   let selectedProb=isHomePick?homeProb:isAwayPick?awayProb:null;
   let noVigProb=totalProb!==null&&totalProb>0&&selectedProb!==null?selectedProb/totalProb*100:null;
-  let points=poolPoints(r),estimatedProb=modelWinProbability(r);\n  let winProbEdge=estimatedProb!==null&&noVigProb!==null?estimatedProb-noVigProb:null;\n  let edgeClass=winProbEdge===null?'neutral':winProbEdge>0?'positive':winProbEdge<0?'negative':'neutral';\n  let edgeText=winProbEdge===null?'N/A':(winProbEdge>0?'+':'')+winProbEdge.toFixed(1)+' pp';
+  let points=poolPoints(r),estimatedProb=modelWinProbability(r);
+  let winProbEdge=estimatedProb!==null&&noVigProb!==null?estimatedProb-noVigProb:null;
+  let edgeClass=winProbEdge===null?'neutral':winProbEdge>0?'positive':winProbEdge<0?'negative':'neutral';
+  let edgeText=winProbEdge===null?'N/A':(winProbEdge>0?'+':'')+winProbEdge.toFixed(1)+' pp';
   return '<tr><td class="gold">'+esc(points===null?'N/A':points)+'</td><td>'+esc(matchup(r))+'</td><td><b>'+esc(side||'—')+'</b></td><td>'+esc(fixed(r,1,'predicted_margin','margin','power_margin'))+'</td><td style="color:#79c99b">'+esc(conf(r)===null?'N/A':conf(r).toFixed(1))+'</td><td class="gold"><b>'+esc(percentText(estimatedProb))+'</b></td><td>'+esc(ml===''?'N/A':ml)+'</td><td>'+esc(percentText(noVigProb))+'</td><td class="'+edgeClass+'"><b>'+esc(edgeText)+'</b></td></tr>';
 }).join(''):'<tr><td colspan="9" class="empty">Import weekly_picks.csv.</td></tr>'}
 const roles=[['01','Coordinator & run control','Owns season/week context, run order, manifest and stop conditions.','Run metadata → reproducible run manifest'],['02','Data fetch & team labeling','Retrieves TeamRankings data, canonicalizes aliases, checks 32 unique teams.','Raw tables → validated joined statistics'],['03','Model & confidence','Runs existing power, margin, confidence and pool-point logic.','Validated stats + schedule → rankings and picks'],['04','Market odds enrichment','Maps current DraftKings quotes, timestamps and missing-value flags.','ESPN feed → odds data; missing stays N/A'],['05','UI, QA & release','Maintains CSV contract, dashboard, regression checks and documentation.','Exports → reviewed static release']];
