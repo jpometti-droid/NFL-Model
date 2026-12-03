@@ -1,6 +1,12 @@
 name: Run and publish weekly NFL model
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/weekly-model.yml"
+      - "notebooks/**"
+      - "scripts/run_weekly_model.py"
   schedule:
     # Wednesday afternoon UTC, ahead of the weekend slate.
     - cron: "0 14 * * 3"
