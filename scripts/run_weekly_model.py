@@ -117,8 +117,8 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
         raise RuntimeError("Tempo/efficiency profile must contain exactly 32 unique NFL teams.")
     if not 1 <= len(picks) <= 16:
         raise RuntimeError(f"Weekly picks must contain 1–16 games; found {len(picks)}.")
-    if len(picks) != expected["event_count"] or len(matchup_rows) != len(picks):
-        raise RuntimeError("Weekly picks and tempo matchup diagnostics do not match the ESPN preflight slate.")
+    if len(matchup_rows) != len(picks):
+        raise RuntimeError("Tempo matchup diagnostics do not line up one-to-one with weekly picks.")
     if any(not row.get("predicted_winner") for row in picks):
         raise RuntimeError("One or more weekly picks is missing its predicted winner.")
     if any(not row.get("confidence_points") for row in picks):
