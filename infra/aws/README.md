@@ -113,4 +113,4 @@ The public site URL is:
 - GitHub Pages remains available as a separate hosting option.
 - The S3 bucket stays private; do not enable S3 static website hosting or public bucket access.
 - AWS resources can incur charges. Review the lab's allowed services, budget, and teardown rules first.
-- To remove the AWS site, delete the GitHub Actions variables, then delete the `nfl-model-github-deploy` and `nfl-model-dashboard` CloudFormation stacks. Delete the deployment-role stack before the site stack.
+- To remove the AWS site, delete the GitHub Actions variables, empty the site bucket, then delete the `nfl-model-github-deploy` and `nfl-model-dashboard` CloudFormation stacks. For example, run `aws s3 rm s3://<SITE_BUCKET_NAME> --recursive` before deleting the site stack. Delete the deployment-role stack before the site stack.
