@@ -38,7 +38,7 @@
 (function(){
 const S={rank:[],picks:[],odds:[],tempo:[],matchups:[]},$=id=>document.getElementById(id),norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const HFA_STORAGE_KEY='nfl-model-home-field-advantage';
-let DATA_SOURCE_LABEL='',PUBLISHED_HFA=null;
+let DATA_SOURCE_LABEL='',PUBLISHED_HFA=null,HFA_USER_CHANGED=false;
 function readSavedHfa(){try{const value=localStorage.getItem(HFA_STORAGE_KEY);if(value===null)return null;const n=Number(value);return Number.isFinite(n)&&n>=0&&n<=5?n:null}catch(_){return null}}
 function selectedHfa(){return Number($('hfa-slider').value)}
 function updateHfaDisplay(){const value=selectedHfa();$('hfa-value').textContent=value.toFixed(1)}
@@ -82,7 +82,7 @@ async function loadPublishedExports(){
     S.rank=loaded.rank;S.picks=loaded.picks;S.odds=loaded.odds;S.tempo=loaded.tempo;S.matchups=loaded.matchups;
     PUBLISHED_HFA=Number(manifest.home_field_advantage);
     $('published-hfa').textContent='Last published run: '+(Number.isFinite(PUBLISHED_HFA)?PUBLISHED_HFA.toFixed(1)+' pts':'N/A');
-    if(readSavedHfa()===null&&Number.isFinite(PUBLISHED_HFA)&&PUBLISHED_HFA>=0&&PUBLISHED_HFA<=5){
+    if(!HFA_USER_CHANGED&&readSavedHfa()===null&&Number.isFinite(PUBLISHED_HFA)&&PUBLISHED_HFA>=0&&PUBLISHED_HFA<=5){
       $('hfa-slider').value=String(PUBLISHED_HFA);
     }
     updateHfaDisplay();
@@ -101,6 +101,7 @@ async function loadPublishedExports(){
 $('hfa-slider').value=String(readSavedHfa()??1.5);
 updateHfaDisplay();
 $('hfa-slider').addEventListener('input',()=>{
+  HFA_USER_CHANGED=true;
   updateHfaDisplay();
   $('hfa-status').textContent='Unsaved change. Select Save setting, or Run now to save and send this value to GitHub Actions.';
 });
