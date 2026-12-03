@@ -1,0 +1,33 @@
+team,time_of_possession_pct,seconds_per_play,plays_per_game,drives_per_game,plays_per_drive_source,points_per_drive,offense_ppg,plays_per_drive,points_per_drive_est,time_of_possession_minutes_est,tempo_style,efficiency_style,tempo_efficiency_archetype
+Arizona Cardinals,49.44,28.6,63.3,,,,17.3,,,29.663999999999998,N/A,N/A,N/A / N/A
+Atlanta Falcons,50.34,30.4,59.8,,,,19.5,,,30.204,N/A,N/A,N/A / N/A
+Baltimore Ravens,49.02,30.1,60.3,,,,22.1,,,29.412,N/A,N/A,N/A / N/A
+Buffalo Bills,53.3,30.1,64.5,,,,29.6,,,31.979999999999997,N/A,N/A,N/A / N/A
+Carolina Panthers,50.09,27.6,65.4,,,,26.5,,,30.054000000000002,N/A,N/A,N/A / N/A
+Chicago Bears,56.15,29.1,69.5,,,,27.4,,,33.69,N/A,N/A,N/A / N/A
+Cincinnati Bengals,50.44,30.3,60.5,,,,28.8,,,30.263999999999996,N/A,N/A,N/A / N/A
+Cleveland Browns,49.54,29.0,62.1,,,,18.3,,,29.723999999999997,N/A,N/A,N/A / N/A
+Dallas Cowboys,50.17,27.5,65.8,,,,31.3,,,30.102,N/A,N/A,N/A / N/A
+Denver Broncos,49.24,29.8,60.0,,,,21.9,,,29.544,N/A,N/A,N/A / N/A
+Detroit Lions,50.71,28.4,65.2,,,,29.4,,,30.426,N/A,N/A,N/A / N/A
+Green Bay Packers,46.41,28.1,59.8,,,,21.7,,,27.845999999999997,N/A,N/A,N/A / N/A
+Houston Texans,51.0,29.2,63.6,,,,25.9,,,30.599999999999998,N/A,N/A,N/A / N/A
+Indianapolis Colts,50.58,29.6,61.9,,,,20.1,,,30.348,N/A,N/A,N/A / N/A
+Jacksonville Jaguars,52.29,31.1,60.5,,,,29.5,,,31.374,N/A,N/A,N/A / N/A
+Kansas City Chiefs,47.23,28.4,61.5,,,,25.5,,,28.337999999999997,N/A,N/A,N/A / N/A
+Las Vegas Raiders,47.54,27.9,61.3,,,,24.3,,,28.523999999999997,N/A,N/A,N/A / N/A
+Los Angeles Chargers,50.09,29.3,61.6,,,,16.2,,,30.054000000000002,N/A,N/A,N/A / N/A
+Los Angeles Rams,54.75,29.2,68.1,,,,24.9,,,32.85,N/A,N/A,N/A / N/A
+Miami Dolphins,47.88,30.0,57.4,,,,15.4,,,28.728,N/A,N/A,N/A / N/A
+Minnesota Vikings,50.25,30.8,58.7,,,,19.5,,,30.15,N/A,N/A,N/A / N/A
+New England Patriots,49.68,29.4,60.8,,,,23.3,,,29.808,N/A,N/A,N/A / N/A
+New Orleans Saints,48.32,27.0,66.4,,,,20.4,,,28.991999999999997,N/A,N/A,N/A / N/A
+New York Giants,53.01,30.2,64.5,,,,23.6,,,31.805999999999997,N/A,N/A,N/A / N/A
+New York Jets,49.81,30.5,59.2,,,,20.3,,,29.886,N/A,N/A,N/A / N/A
+Philadelphia Eagles,45.75,27.9,59.1,,,,18.7,,,27.45,N/A,N/A,N/A / N/A
+Pittsburgh Steelers,50.13,29.8,61.8,,,,21.9,,,30.078,N/A,N/A,N/A / N/A
+San Francisco 49ers,49.85,30.1,59.6,,,,30.5,,,29.91,N/A,N/A,N/A / N/A
+Seattle Seahawks,51.27,30.0,62.0,,,,21.8,,,30.762,N/A,N/A,N/A / N/A
+Tampa Bay Buccaneers,53.15,30.5,63.2,,,,22.1,,,31.889999999999997,N/A,N/A,N/A / N/A
+Tennessee Titans,42.91,26.8,58.0,,,,19.7,,,25.746,N/A,N/A,N/A / N/A
+Washington Commanders,49.96,29.1,62.5,,,,22.3,,,29.976,N/A,N/A,N/A / N/A
