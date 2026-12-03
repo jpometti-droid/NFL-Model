@@ -114,6 +114,30 @@ def validate_exports(export_dir: Path, expected: dict, expected_hfa: float) -> d
     if any(not row.get("confidence_points") for row in picks):
         raise RuntimeError("One or more weekly picks is missing its pool-points assignment.")
 
+    try:
+        assigned_points = [float(row["confidence_points"]) for row in picks]
+        confidence_scores = [float(row["confidence_score"]) for row in picks]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RuntimeError("Weekly picks contain invalid confidence scores or pool points.") from exc
+
+    if any(not math.isfinite(value) or not value.is_integer() for value in assigned_points):
+        raise RuntimeError("Confidence-pool points must be finite whole numbers.")
+    if any(not math.isfinite(value) for value in confidence_scores):
+        raise RuntimeError("Weekly confidence scores must be finite numbers.")
+
+    expected_points = list(range(16, 16 - len(picks), -1))
+    actual_points = [int(value) for value in assigned_points]
+    if actual_points != expected_points:
+        raise RuntimeError(
+            "Confidence points must descend from 16 in confidence order; "
+            f"expected {expected_points}, found {actual_points}."
+        )
+    if confidence_scores != sorted(confidence_scores, reverse=True):
+        raise RuntimeError(
+            "Weekly picks must be ordered from highest to lowest confidence_score "
+            "so the 16-point assignment belongs to the most confident pick."
+        )
+
     with (export_dir / "run_manifest.json").open("r", encoding="utf-8") as handle:
         manifest = json.load(handle)
     if int(manifest.get("season", -1)) != expected["season"] or int(manifest.get("week", -1)) != expected["week"]:
