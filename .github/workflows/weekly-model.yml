@@ -54,6 +54,9 @@ jobs:
       - name: Check runner syntax
         run: python -c "import ast, pathlib; ast.parse(pathlib.Path('scripts/run_weekly_model.py').read_text(encoding='utf-8'))"
 
+      - name: Validate canonical notebook JSON
+        run: python -m json.tool notebooks/NFL_Confidence_Pool_Model_DraftKings_CurrentOdds_AutoWeek.ipynb > /dev/null
+
       - name: Run notebook and validate exports
         id: model
         run: python scripts/run_weekly_model.py
