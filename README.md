@@ -1,6 +1,6 @@
 # NFL Confidence Pool Model
 
-A lightweight dashboard for the canonical NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, current DraftKings matchup moneylines, and tempo/drive-efficiency diagnostics.
+A lightweight dashboard for the canonical NFL confidence-pool notebook. The notebook remains the source of truth for model statistics, power scores, matchup predictions, confidence-pool points, current DraftKings matchup moneylines.
 
 ## Start here
 
@@ -34,9 +34,9 @@ No API key is required by the current notebook odds integration. Current DraftKi
 
 ## Model flow
 
-ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings → optional tempo/drive-efficiency profile → live schedule and matchup predictions → current DraftKings matchup moneylines → validated CSV/manifest export → GitHub storage → website.
+ESPN week/season detection → TeamRankings data (strict 32-team validation) → season-weighted stats → power rankings live schedule and matchup predictions → current DraftKings matchup moneylines → validated CSV/manifest export → GitHub storage → website.
 
-The market odds are display-only. Model confidence is a relative pool-ranking score, **not** a calibrated win probability. Tempo/efficiency matchup features are diagnostics until validated against historical game outcomes; they do not change the existing predicted winner.
+The market odds are display-only. Model confidence is a relative pool-ranking score, **not** a calibrated win probability.
 
 ## Development
 
