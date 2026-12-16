@@ -1,0 +1,17 @@
+home_team,away_team,predicted_winner,predicted_margin,signed_margin,confidence_score,confidence_points
+Los Angeles Chargers,San Francisco 49ers,San Francisco 49ers,18.87,-18.87,95.87,16
+Philadelphia Eagles,Seattle Seahawks,Seattle Seahawks,15.48,-15.48,92.96,15
+Green Bay Packers,Miami Dolphins,Green Bay Packers,13.25,13.25,90.1,14
+Kansas City Chiefs,New England Patriots,Kansas City Chiefs,9.91,9.91,83.91,13
+Tampa Bay Buccaneers,New Orleans Saints,Tampa Bay Buccaneers,8.62,8.62,80.79,12
+Washington Commanders,Atlanta Falcons,Washington Commanders,7.35,7.35,77.29,11
+Pittsburgh Steelers,Baltimore Ravens,Pittsburgh Steelers,7.32,7.32,77.21,10
+Las Vegas Raiders,Denver Broncos,Denver Broncos,7.02,-7.02,76.31,9
+Los Angeles Rams,Dallas Cowboys,Los Angeles Rams,6.52,6.52,74.78,8
+Houston Texans,Jacksonville Jaguars,Jacksonville Jaguars,6.47,-6.47,74.62,7
+Arizona Cardinals,New York Jets,New York Jets,5.87,-5.87,72.68,6
+Carolina Panthers,Cincinnati Bengals,Cincinnati Bengals,4.66,-4.66,68.5,5
+Buffalo Bills,Chicago Bears,Buffalo Bills,2.76,2.76,61.3,4
+Tennessee Titans,Indianapolis Colts,Indianapolis Colts,2.48,-2.48,60.19,3
+Minnesota Vikings,Detroit Lions,Detroit Lions,1.07,-1.07,54.45,2
+New York Giants,Cleveland Browns,Cleveland Browns,0.06,-0.06,50.25,1

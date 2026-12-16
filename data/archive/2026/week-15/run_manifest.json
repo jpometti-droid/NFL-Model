@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-12-16T21:58:06.205851+00:00",
+  "season": 2026,
+  "week": 15,
+  "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-20",
+  "schedule_source": "ESPN live schedule",
+  "statistics_source": "TeamRankings.com \u2014 2025 \u00d7 0% + 2026 \u00d7 100%",
+  "home_field_advantage": 1.5,
+  "home_field_advantage_note": "Points added to the home team's power score before matchup winner and confidence are calculated.",
+  "confidence_score_note": "Relative pool-ranking score; not a calibrated win probability.",
+  "files": {
+    "power_rankings.csv": {
+      "rows": 32,
+      "sha256": "bfccdd4ef9e4a916722d5ec1af79fd2dab11c48f8b0c6e9ceab225e4f7225c5f"
+    },
+    "weekly_picks.csv": {
+      "rows": 16,
+      "sha256": "0620e596913c5f151a22beda9fa1ea6ebe4cf49ff630a122b3cc90fa3a9a23c8"
+    },
+    "current_moneylines.csv": {
+      "rows": 16,
+      "sha256": "5ed43f6ed0ee9c4e7ff60a1180b67913a5125baca730e415f1e7d7205d557548"
+    }
+  },
+  "preflight_slate_date": "2026-12-20",
+  "preflight_game_count": 12,
+  "publication": {
+    "latest_path": "data/current/",
+    "archive_path": "data/archive/2026/week-15/"
+  }
+}

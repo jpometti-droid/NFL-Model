@@ -1,16 +1,17 @@
 home_team,away_team,predicted_winner,predicted_margin,signed_margin,confidence_score,confidence_points
-Miami Dolphins,Chicago Bears,Chicago Bears,18.21,-18.21,95.41,16
-Detroit Lions,Tennessee Titans,Detroit Lions,17.66,17.66,94.99,15
-Jacksonville Jaguars,Pittsburgh Steelers,Jacksonville Jaguars,8.56,8.56,80.64,14
-Las Vegas Raiders,Los Angeles Chargers,Las Vegas Raiders,8.38,8.38,80.17,13
-Seattle Seahawks,New York Giants,Seattle Seahawks,7.67,7.67,78.22,12
-Green Bay Packers,Buffalo Bills,Buffalo Bills,7.49,-7.49,77.7,11
-Cleveland Browns,Atlanta Falcons,Cleveland Browns,6.84,6.84,75.77,10
-Carolina Panthers,New Orleans Saints,Carolina Panthers,6.57,6.57,74.93,9
-San Francisco 49ers,Los Angeles Rams,San Francisco 49ers,6.27,6.27,73.98,8
-New York Jets,Denver Broncos,Denver Broncos,4.88,-4.88,69.28,7
-Washington Commanders,Houston Texans,Houston Texans,3.73,-3.73,65.06,6
-Baltimore Ravens,Tampa Bay Buccaneers,Tampa Bay Buccaneers,3.38,-3.38,63.72,5
-Philadelphia Eagles,Indianapolis Colts,Philadelphia Eagles,2.88,2.88,61.77,4
-New England Patriots,Minnesota Vikings,Minnesota Vikings,2.36,-2.36,59.71,3
-Cincinnati Bengals,Kansas City Chiefs,Kansas City Chiefs,2.14,-2.14,58.82,2
+Los Angeles Chargers,San Francisco 49ers,San Francisco 49ers,18.87,-18.87,95.87,16
+Philadelphia Eagles,Seattle Seahawks,Seattle Seahawks,15.48,-15.48,92.96,15
+Green Bay Packers,Miami Dolphins,Green Bay Packers,13.25,13.25,90.1,14
+Kansas City Chiefs,New England Patriots,Kansas City Chiefs,9.91,9.91,83.91,13
+Tampa Bay Buccaneers,New Orleans Saints,Tampa Bay Buccaneers,8.62,8.62,80.79,12
+Washington Commanders,Atlanta Falcons,Washington Commanders,7.35,7.35,77.29,11
+Pittsburgh Steelers,Baltimore Ravens,Pittsburgh Steelers,7.32,7.32,77.21,10
+Las Vegas Raiders,Denver Broncos,Denver Broncos,7.02,-7.02,76.31,9
+Los Angeles Rams,Dallas Cowboys,Los Angeles Rams,6.52,6.52,74.78,8
+Houston Texans,Jacksonville Jaguars,Jacksonville Jaguars,6.47,-6.47,74.62,7
+Arizona Cardinals,New York Jets,New York Jets,5.87,-5.87,72.68,6
+Carolina Panthers,Cincinnati Bengals,Cincinnati Bengals,4.66,-4.66,68.5,5
+Buffalo Bills,Chicago Bears,Buffalo Bills,2.76,2.76,61.3,4
+Tennessee Titans,Indianapolis Colts,Indianapolis Colts,2.48,-2.48,60.19,3
+Minnesota Vikings,Detroit Lions,Detroit Lions,1.07,-1.07,54.45,2
+New York Giants,Cleveland Browns,Cleveland Browns,0.06,-0.06,50.25,1
