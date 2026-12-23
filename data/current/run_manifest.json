@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-16T21:58:06.205851+00:00",
+  "generated_at_utc": "2026-12-23T19:44:00.052410+00:00",
   "season": 2026,
-  "week": 15,
-  "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-20",
+  "week": 16,
+  "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-27",
   "schedule_source": "ESPN live schedule",
   "statistics_source": "TeamRankings.com \u2014 2025 \u00d7 0% + 2026 \u00d7 100%",
   "home_field_advantage": 1.5,
@@ -11,21 +11,21 @@
   "files": {
     "power_rankings.csv": {
       "rows": 32,
-      "sha256": "bfccdd4ef9e4a916722d5ec1af79fd2dab11c48f8b0c6e9ceab225e4f7225c5f"
+      "sha256": "baa512c487befff28f4f5e4389649491baa2057bde751f2f926787a3eb537556"
     },
     "weekly_picks.csv": {
       "rows": 16,
-      "sha256": "0620e596913c5f151a22beda9fa1ea6ebe4cf49ff630a122b3cc90fa3a9a23c8"
+      "sha256": "74c5bc6c1476174c644a2decca9eed65d31653145ee0ac6261c7d95c43e8d544"
     },
     "current_moneylines.csv": {
       "rows": 16,
-      "sha256": "5ed43f6ed0ee9c4e7ff60a1180b67913a5125baca730e415f1e7d7205d557548"
+      "sha256": "89d23fb5192c230485e4e6651588516456ebb5d02ed26b4701003c354c410acd"
     }
   },
-  "preflight_slate_date": "2026-12-20",
-  "preflight_game_count": 12,
+  "preflight_slate_date": "2026-12-27",
+  "preflight_game_count": 9,
   "publication": {
     "latest_path": "data/current/",
-    "archive_path": "data/archive/2026/week-15/"
+    "archive_path": "data/archive/2026/week-16/"
   }
 }

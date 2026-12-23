@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-12-23T19:44:00.052410+00:00",
+  "season": 2026,
+  "week": 16,
+  "week_detection": "ESPN scoreboard for upcoming Sunday 2026-12-27",
+  "schedule_source": "ESPN live schedule",
+  "statistics_source": "TeamRankings.com \u2014 2025 \u00d7 0% + 2026 \u00d7 100%",
+  "home_field_advantage": 1.5,
+  "home_field_advantage_note": "Points added to the home team's power score before matchup winner and confidence are calculated.",
+  "confidence_score_note": "Relative pool-ranking score; not a calibrated win probability.",
+  "files": {
+    "power_rankings.csv": {
+      "rows": 32,
+      "sha256": "baa512c487befff28f4f5e4389649491baa2057bde751f2f926787a3eb537556"
+    },
+    "weekly_picks.csv": {
+      "rows": 16,
+      "sha256": "74c5bc6c1476174c644a2decca9eed65d31653145ee0ac6261c7d95c43e8d544"
+    },
+    "current_moneylines.csv": {
+      "rows": 16,
+      "sha256": "89d23fb5192c230485e4e6651588516456ebb5d02ed26b4701003c354c410acd"
+    }
+  },
+  "preflight_slate_date": "2026-12-27",
+  "preflight_game_count": 9,
+  "publication": {
+    "latest_path": "data/current/",
+    "archive_path": "data/archive/2026/week-16/"
+  }
+}
